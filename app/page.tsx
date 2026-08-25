@@ -46,7 +46,7 @@ export default function Home() {
           <div className="hero-actions"><a className="primary-button" href="#one">Discover One <span>↓</span></a><a className="text-button" href="#configure">Build yours <span>↗</span></a></div>
         </div>
         <div className="vehicle-stage">
-          <Image className="hero-car" src="/velocity-one.png" alt="Velocity One electric grand tourer in a dark studio" fill priority sizes="100vw" />
+          <Image className="hero-car" src="/velocity-one.webp" alt="Velocity One electric grand tourer in a dark studio" fill priority sizes="100vw" />
           <div className="stage-shade" />
         </div>
         <div className="hero-specs"><div><strong>503</strong><span>HP</span><small>Peak power</small></div><div><strong>3.6</strong><span>S</span><small>0–100 km/h</small></div><div><strong>520</strong><span>KM</span><small>Estimated range</small></div></div>
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="config-layout">
           <div className="config-stage">
             <div className="drag-car" style={{ transform: `translateX(${dragX}px)` }} onPointerDown={(event) => { dragStart.current = event.clientX - dragX; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) setDragX(Math.max(-80, Math.min(80, event.clientX - dragStart.current))); }} onPointerUp={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}>
-              <Image src="/velocity-one.png" alt={`Velocity One in ${paint.name}`} fill sizes="(max-width: 900px) 100vw, 68vw" style={{ filter: paint.filter }} />
+              <Image src="/velocity-one.webp" alt={`Velocity One in ${paint.name}`} fill sizes="(max-width: 900px) 100vw, 68vw" style={{ filter: paint.filter }} />
             </div>
             <p className="drag-hint"><span>↔</span> Drag to explore</p>
           </div>
@@ -104,5 +104,6 @@ export default function Home() {
     </main>
   );
 }
+
 
 
