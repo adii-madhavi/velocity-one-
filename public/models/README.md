@@ -14,7 +14,6 @@ The file must expose independently addressable PBR materials with these exact na
 
 Never assign `Velocity_BodyPaint` to glass, trim, lights, wheels, tyres, or interior meshes. Both wheel variants may exist in the scene; the viewer toggles their visibility.
 
-Before enabling the viewer, inspect and record the exported scene hierarchy and material names. If the delivered names differ, update `lib/configurator/vehicle-config.ts` to the actual values. Then set `VEHICLE_MODEL_AVAILABLE` to `true`; `VehicleStage` will switch from the static fallback to the dynamically loaded viewer.
+Before enabling the viewer, inspect and record the exported scene hierarchy and material names. If the delivered names differ, update `lib/configurator/vehicle-config.ts` to the actual values. Then change `VEHICLE_ASSET_MODE` from `procedural` to `glb` in `lib/configurator/vehicle-config.ts`; the configurator panel and state remain unchanged.
 
 Export recommendations: GLB 2.0, Draco or Meshopt geometry compression, KTX2/Basis textures, Y-up orientation, model centered near the origin, wheels aligned to ground level, and compressed transfer size near or below 5 MB.
-

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ConfiguratorPanel } from '../components/configurator/ConfiguratorPanel';
 import { VehicleStage } from '../components/configurator/VehicleStage';
 import { VEHICLE_PAINTS } from '../lib/configurator/paints';
-import type { WheelId } from '../lib/configurator/vehicle-config';
+import type { InteriorId, WheelId } from '../lib/configurator/vehicle-config';
 
 const chapters = [
   { number: '01', label: 'Performance', title: 'Instant force.\nEndless composure.', copy: 'Two motors deliver power with exacting control. The result is acceleration that feels effortless, not theatrical.', metric: '503 HP', detail: 'DUAL-MOTOR AWD' },
@@ -16,7 +16,7 @@ const chapters = [
 export default function Home() {
   const [paint, setPaint] = useState(VEHICLE_PAINTS[3]);
   const [wheel, setWheel] = useState<WheelId>('aero22');
-  const [interior, setInterior] = useState('Obsidian');
+  const [interior, setInterior] = useState<InteriorId>('obsidian');
   const [saved, setSaved] = useState(false);
 
   function saveConfiguration() {
@@ -77,7 +77,7 @@ export default function Home() {
         <div className="config-head"><div><p className="section-tag">Make it yours</p><h2>Velocity One</h2></div><p>LAUNCH EDITION<br/><span>FROM $118,500</span></p></div>
         <div className="config-layout">
           <div className="config-stage">
-            <VehicleStage paint={paint} wheel={wheel} />
+            <VehicleStage interior={interior} paint={paint} wheel={wheel} />
           </div>
           <ConfiguratorPanel interior={interior} onInteriorChange={setInterior} onPaintChange={setPaint} onSave={saveConfiguration} onWheelChange={setWheel} paint={paint} wheel={wheel} />
         </div>

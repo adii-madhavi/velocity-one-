@@ -1,5 +1,7 @@
+import type { VehiclePaint } from './paints';
+
 export const VEHICLE_MODEL_URL = '/models/velocity-one.glb';
-export const VEHICLE_MODEL_AVAILABLE = false;
+export const VEHICLE_ASSET_MODE = 'procedural' as 'procedural' | 'glb';
 
 export const VEHICLE_MATERIALS = {
   body: 'Velocity_BodyPaint',
@@ -15,4 +17,16 @@ export const WHEEL_OPTIONS = [
   { id: 'sport23', name: 'Sport 23' },
 ] as const;
 
+export const INTERIOR_OPTIONS = [
+  { id: 'obsidian', name: 'Obsidian', hex: '#171716' },
+  { id: 'dune', name: 'Dune', hex: '#B9A98E' },
+] as const;
+
 export type WheelId = (typeof WHEEL_OPTIONS)[number]['id'];
+export type InteriorId = (typeof INTERIOR_OPTIONS)[number]['id'];
+export type VehicleRenderProps = {
+  paint: VehiclePaint;
+  wheel: WheelId;
+  interior: InteriorId;
+  reducedMotion: boolean;
+};
