@@ -1,14 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, useState } from 'react';
-
-const paints = [
-  { name: 'Moonstone', hex: '#ddd6c7', filter: 'none' },
-  { name: 'Obsidian', hex: '#181817', filter: 'grayscale(1) brightness(.45) contrast(1.25)' },
-  { name: 'Volcanic', hex: '#7c241d', filter: 'sepia(.8) saturate(3.6) hue-rotate(320deg) brightness(.75)' },
-  { name: 'Electric', hex: '#849748', filter: 'sepia(.75) saturate(2.4) hue-rotate(35deg) brightness(.82)' },
-];
+import { useState } from 'react';
+import { ConfiguratorPanel } from '../components/configurator/ConfiguratorPanel';
+import { VehicleStage } from '../components/configurator/VehicleStage';
+import { VEHICLE_PAINTS } from '../lib/configurator/paints';
+import type { WheelId } from '../lib/configurator/vehicle-config';
 
 const chapters = [
   { number: '01', label: 'Performance', title: 'Instant force.\nEndless composure.', copy: 'Two motors deliver power with exacting control. The result is acceleration that feels effortless, not theatrical.', metric: '503 HP', detail: 'DUAL-MOTOR AWD' },
@@ -17,12 +14,10 @@ const chapters = [
 ];
 
 export default function Home() {
-  const [paint, setPaint] = useState(paints[0]);
-  const [wheel, setWheel] = useState('Aero 22');
+  const [paint, setPaint] = useState(VEHICLE_PAINTS[3]);
+  const [wheel, setWheel] = useState<WheelId>('aero22');
   const [interior, setInterior] = useState('Obsidian');
   const [saved, setSaved] = useState(false);
-  const [dragX, setDragX] = useState(0);
-  const dragStart = useRef(0);
 
   function saveConfiguration() {
     setSaved(true);
@@ -82,18 +77,9 @@ export default function Home() {
         <div className="config-head"><div><p className="section-tag">Make it yours</p><h2>Velocity One</h2></div><p>LAUNCH EDITION<br/><span>FROM $118,500</span></p></div>
         <div className="config-layout">
           <div className="config-stage">
-            <div className="drag-car" style={{ transform: `translateX(${dragX}px)` }} onPointerDown={(event) => { dragStart.current = event.clientX - dragX; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) setDragX(Math.max(-80, Math.min(80, event.clientX - dragStart.current))); }} onPointerUp={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}>
-              <Image src="/velocity-one.webp" alt={`Velocity One in ${paint.name}`} fill sizes="(max-width: 900px) 100vw, 68vw" style={{ filter: paint.filter }} />
-            </div>
-            <p className="drag-hint"><span>↔</span> Drag to explore</p>
+            <VehicleStage paint={paint} wheel={wheel} />
           </div>
-          <aside className="config-panel">
-            <div className="config-group"><div className="config-label"><span>Paint</span><strong>{paint.name}</strong></div><div className="swatches">{paints.map((option) => <button key={option.name} className={paint.name === option.name ? 'active' : ''} style={{ background: option.hex }} onClick={() => setPaint(option)} aria-label={`Select ${option.name} paint`} />)}</div></div>
-            <div className="config-group"><div className="config-label"><span>Wheels</span><strong>{wheel}</strong></div><div className="choice-row">{['Aero 22', 'Sport 23'].map((item) => <button className={wheel === item ? 'active' : ''} key={item} onClick={() => setWheel(item)}>{item}</button>)}</div></div>
-            <div className="config-group"><div className="config-label"><span>Interior</span><strong>{interior}</strong></div><div className="choice-row">{['Obsidian', 'Dune'].map((item) => <button className={interior === item ? 'active' : ''} key={item} onClick={() => setInterior(item)}>{item}</button>)}</div></div>
-            <div className="config-total"><span>Configured price</span><strong>$122,900</strong></div>
-            <button className="save-button" onClick={saveConfiguration}>Save configuration <span>→</span></button>
-          </aside>
+          <ConfiguratorPanel interior={interior} onInteriorChange={setInterior} onPaintChange={setPaint} onSave={saveConfiguration} onWheelChange={setWheel} paint={paint} wheel={wheel} />
         </div>
       </section>
 
@@ -104,6 +90,3 @@ export default function Home() {
     </main>
   );
 }
-
-
-

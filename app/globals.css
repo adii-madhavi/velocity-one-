@@ -87,9 +87,13 @@ h1 em { margin-left:.4em; color:transparent; font-style:italic; -webkit-text-str
 .config-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; min-height:690px; }
 .config-stage { position:relative; display:grid; place-items:center; overflow:hidden; background:radial-gradient(circle,#fff 0,#e8e3d9 48%,#d8d3c9 100%); }
 .config-stage:after { content:''; position:absolute; bottom:18%; width:58%; height:6%; background:#111; border-radius:50%; filter:blur(27px); opacity:.25; }
-.drag-car { position:relative; z-index:2; width:94%; aspect-ratio:1.75; cursor:grab; touch-action:none; }
-.drag-car img { object-fit:cover; object-position:center; mix-blend-mode:multiply; clip-path:inset(12% 0 10%); transition:filter .6s ease; }
-.drag-hint { position:absolute; z-index:3; bottom:25px; color:#777; font:9px monospace; letter-spacing:.14em; text-transform:uppercase; }.drag-hint span{margin-right:10px;color:#111}
+.vehicle-preview { position:relative; z-index:2; width:94%; aspect-ratio:1.75; }
+.vehicle-preview img { object-fit:cover; object-position:center; clip-path:inset(12% 0 10%); }
+.model-status { position:absolute; z-index:3; left:50%; bottom:-2px; display:flex; align-items:center; gap:9px; margin:0; color:#777; font:9px monospace; letter-spacing:.12em; text-transform:uppercase; transform:translateX(-50%); white-space:nowrap; }
+.model-status span { width:6px; height:6px; border-radius:50%; background:#b18933; }
+.vehicle-viewer,.viewer-loading { position:absolute; inset:0; }
+.vehicle-viewer canvas { touch-action:none; }
+.viewer-loading { display:grid; place-items:center; color:#777; font:9px monospace; letter-spacing:.14em; text-transform:uppercase; }.drag-hint { position:absolute; z-index:3; bottom:25px; color:#777; font:9px monospace; letter-spacing:.14em; text-transform:uppercase; }.drag-hint span{margin-right:10px;color:#111}
 .config-panel { display:flex; flex-direction:column; padding:35px; border-left:1px solid #c9c4ba; }
 .config-group { padding:0 0 32px; margin-bottom:30px; border-bottom:1px solid #c9c4ba; }
 .config-label { display:flex; justify-content:space-between; margin-bottom:22px; font:10px monospace; text-transform:uppercase; letter-spacing:.12em; }.config-label span{color:#777}.config-label strong{font-weight:500}
