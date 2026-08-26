@@ -1,19 +1,15 @@
-# Velocity One GLB contract
+# Velocity One showcase asset
 
-Place the production model at `public/models/velocity-one.glb`.
+`velocity-one.glb` is the current single-specification showcase model exported from the supplied `VELOCITY.blend` scene.
 
-The file must expose independently addressable PBR materials with these exact names:
+Current asset profile:
 
-- `Velocity_BodyPaint` — exterior painted panels only; use `MeshPhysicalMaterial`
-- `Velocity_Glass` — glass surfaces
-- `Velocity_Tyres` — tyre rubber
-- `Velocity_Wheels_Aero22` — Aero 22 wheel geometry/material
-- `Velocity_Wheels_Sport23` — Sport 23 wheel geometry/material
-- `Velocity_Headlights` — headlight lenses/emissive elements
-- `Velocity_Interior` — cabin materials
+- 5 meshes: body plus four wheels
+- 1 shared material
+- approximately 683,889 triangles after web reduction
+- Meshopt-compressed GLB, approximately 9.7 MB
+- showcase-only: no paint, wheel, or interior mutations are applied
 
-Never assign `Velocity_BodyPaint` to glass, trim, lights, wheels, tyres, or interior meshes. Both wheel variants may exist in the scene; the viewer toggles their visibility.
+The UI depends on `VehicleStage`, not the model file itself. `VehicleAsset` is the asset adapter and `VehicleModel` owns normalization and shadow setup. A future optimized GLB can replace this file at the same path, or update `VEHICLE_MODEL_URL`, without changing the homepage or showcase panel.
 
-Before enabling the viewer, inspect and record the exported scene hierarchy and material names. If the delivered names differ, update `lib/configurator/vehicle-config.ts` to the actual values. Then change `VEHICLE_ASSET_MODE` from `procedural` to `glb` in `lib/configurator/vehicle-config.ts`; the configurator panel and state remain unchanged.
-
-Export recommendations: GLB 2.0, Draco or Meshopt geometry compression, KTX2/Basis textures, Y-up orientation, model centered near the origin, wheels aligned to ground level, and compressed transfer size near or below 5 MB.
+If future configurator controls are required, supply an optimized GLB with an agreed material and component naming contract before enabling those controls.

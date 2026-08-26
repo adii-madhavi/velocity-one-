@@ -6,10 +6,8 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ConfiguratorPanel } from '../configurator/ConfiguratorPanel';
+import { ShowcasePanel } from '../configurator/ShowcasePanel';
 import { VehicleStage } from '../configurator/VehicleStage';
-import { VEHICLE_PAINTS } from '../../lib/configurator/paints';
-import type { InteriorId, WheelId } from '../../lib/configurator/vehicle-config';
 
 const menuItems = [
   ['01', 'Discover', '#discover'], ['02', 'Performance', '#performance'],
@@ -27,10 +25,6 @@ export function CinematicHome() {
   const story = useRef<HTMLElement>(null);
   const range = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [paint, setPaint] = useState(VEHICLE_PAINTS[3]);
-  const [wheel, setWheel] = useState<WheelId>('aero22');
-  const [interior, setInterior] = useState<InteriorId>('obsidian');
-  const [saved, setSaved] = useState(false);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -96,7 +90,6 @@ export function CinematicHome() {
     return () => { cancelAnimationFrame(frame); lenis?.destroy(); context.revert(); };
   }, []);
 
-  const saveConfiguration = () => { setSaved(true); window.setTimeout(() => setSaved(false), 2600); };
 
   return <main className="site-shell" ref={root}>
     <div className="load-curtain" aria-hidden="true" />
@@ -118,10 +111,8 @@ export function CinematicHome() {
 
     <section className="interior-section" id="technology"><div className="cockpit"><div className="cockpit-screen">VELOCITY <span>READY</span></div><i className="cockpit-wheel"/><i className="cockpit-console"/></div><div className="interior-copy reveal-block"><p className="section-tag">06 — Interior</p><h2>Calm at<br/><em>any speed.</em></h2><p>A focused cabin that reveals only what matters. Tactile controls, quiet materials, zero visual noise.</p><ul><li>Velocity Sense</li><li>Living Interface</li><li>Adaptive Energy</li></ul></div></section>
 
-    <section className="configurator" id="configure"><div className="config-head"><div><p className="section-tag">07 — Make it yours</p><h2>Velocity One</h2></div><p>LAUNCH EDITION<br/><span>FROM $118,500</span></p></div><div className="config-layout"><div className="config-stage"><VehicleStage interior={interior} paint={paint} wheel={wheel}/></div><ConfiguratorPanel interior={interior} onInteriorChange={setInterior} onPaintChange={setPaint} onSave={saveConfiguration} onWheelChange={setWheel} paint={paint} wheel={wheel}/></div></section>
+    <section className="configurator showcase-section" id="configure"><div className="config-head"><div><p className="section-tag">07 — Interactive showcase</p><h2>Velocity One</h2></div><p>DESIGN STUDY<br/><span>SINGLE SPECIFICATION</span></p></div><div className="config-layout"><div className="config-stage"><VehicleStage/></div><ShowcasePanel/></div></section>
     <section className="final-cta"><p className="section-tag">08 — Your next chapter</p><h2>Move the world<br/><em>your way.</em></h2><a className="line-button final-line" href="#configure">Build yours <i>↗</i><b/></a><p className="availability">Reservations open / Delivery from Q2 2027</p></section>
     <footer><a className="brand" href="#top"><span className="brand-mark">V</span><span>VELOCITY</span></a><p>Designed for motion.<br/>Built for what follows.</p><div><a href="#discover">Model</a><a href="#technology">Technology</a><a href="#configure">Configure</a></div><small>© 2026 Velocity Motors. Concept experience.</small></footer>
-    {saved && <div className="toast">Configuration saved <span>✓</span></div>}
   </main>;
 }
-
