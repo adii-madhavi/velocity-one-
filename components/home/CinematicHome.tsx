@@ -6,8 +6,10 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { AccessoryHotspots } from '../configurator/AccessoryHotspots';
 import { ShowcasePanel } from '../configurator/ShowcasePanel';
 import { VehicleStage } from '../configurator/VehicleStage';
+import { INITIAL_CONFIGURATION, toggleAccessory, type AccessoryId, type ViewMode } from '../../lib/configurator/configuration';
 
 const menuItems = [
   ['01', 'Discover', '#discover'], ['02', 'Performance', '#performance'],
@@ -25,6 +27,15 @@ export function CinematicHome() {
   const story = useRef<HTMLElement>(null);
   const range = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [configuration, setConfiguration] = useState(INITIAL_CONFIGURATION);
+  const [activeAccessory, setActiveAccessory] = useState<AccessoryId | null>(null);
+
+  const selectAccessory = (id: AccessoryId) => setActiveAccessory((current) => current === id ? null : id);
+  const changeViewMode = (viewMode: ViewMode) => {
+    setActiveAccessory(null);
+    setConfiguration((current) => ({ ...current, viewMode }));
+  };
+  const changeAccessory = (id: AccessoryId) => setConfiguration((current) => toggleAccessory(current, id));
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -93,7 +104,7 @@ export function CinematicHome() {
 
   return <main className="site-shell" ref={root}>
     <div className="load-curtain" aria-hidden="true" />
-    <header className="topbar"><a className="brand" href="#top" aria-label="Velocity home"><span className="brand-mark">V</span><span>VELOCITY</span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#discover">Discover</a><a href="#performance">Performance</a><a href="#design">Design</a><a href="#technology">Technology</a></nav><button className="menu-button" type="button" onClick={() => setMenuOpen(true)}>Menu <span>+</span></button><a className="nav-cta" href="#configure">Build yours <span>↗</span></a></header>
+    <header className="topbar"><a className="brand" href="#top" aria-label="Velocity home"><span className="brand-mark">V</span><span>VELOCITY</span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#discover">Discover</a><a href="#performance">Performance</a><a href="#design">Design</a><a href="#configure">Technology</a></nav><button className="menu-button" type="button" onClick={() => setMenuOpen(true)}>Menu <span>+</span></button><a className="nav-cta" href="#configure">Build yours <span>↗</span></a></header>
 
     <AnimatePresence>{menuOpen && <motion.div className="menu-overlay" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}><div className="menu-ghost-car"><Image src="/velocity-one.webp" alt="" fill sizes="100vw" /></div><button className="menu-close" onClick={() => setMenuOpen(false)} type="button">Close <span>×</span></button><nav aria-label="Expanded navigation">{menuItems.map(([number, label, href], index) => <motion.a href={href} key={number} onClick={() => setMenuOpen(false)} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 + index * 0.08 }}><small>{number}</small>{label}<span>↗</span></motion.a>)}</nav></motion.div>}</AnimatePresence>
 
@@ -105,14 +116,13 @@ export function CinematicHome() {
 
     <section className="range-section" id="range" ref={range}><div className="range-copy reveal-block"><p className="section-tag">03 — Range</p><h2>Energy,<br/><em>in orbit.</em></h2><p>A structural 105 kWh battery and predictive thermal system work in concert, quietly stretching every charge.</p></div><div className="orbit-system" aria-label="Animated range visualization"><i className="orbit-ring orbit-outer"/><i className="orbit-ring orbit-middle"/><i className="orbit-ring orbit-inner"/><b/><div><strong data-range-count>0</strong><span>KM</span><small>Estimated range</small></div></div></section>
 
-    <section className="design-section" id="design"><div className="design-head reveal-block"><p className="section-tag">04 — Design</p><h2>Presence without<br/><em>excess.</em></h2></div><div className="design-canvas"><Image src="/velocity-one.webp" alt="Velocity One side profile" fill sizes="100vw"/><div className="design-shade"/><button className="hotspot hotspot-one" type="button"><span>+</span><b>Active air curtain</b></button><button className="hotspot hotspot-two" type="button"><span>+</span><b>Flush aero surface</b></button><p>0.21 <span>CD</span></p></div></section>
+    <section className="design-section" id="design"><div className="design-head reveal-block"><p className="section-tag">04 — Design</p><h2>Presence without<br/><em>excess.</em></h2></div><div className="design-canvas"><Image src="/velocity-one.webp" alt="Velocity One side profile" fill sizes="100vw"/><div className="design-shade"/><p>0.21 <span>CD</span></p></div></section>
 
     <section className="aero-section"><div className="airflow" aria-hidden="true">{[0,1,2,3,4].map((line) => <i style={{ '--line': line } as CSSProperties} key={line}/>)}</div><div className="aero-copy reveal-block"><p className="section-tag">05 — Aerodynamics</p><h2>Shaped by<br/>the invisible.</h2><p>Active surfaces guide air around the cabin and through the body, balancing efficiency with high-speed stability.</p></div></section>
 
-    <section className="interior-section" id="technology"><div className="cockpit"><div className="cockpit-screen">VELOCITY <span>READY</span></div><i className="cockpit-wheel"/><i className="cockpit-console"/></div><div className="interior-copy reveal-block"><p className="section-tag">06 — Interior</p><h2>Calm at<br/><em>any speed.</em></h2><p>A focused cabin that reveals only what matters. Tactile controls, quiet materials, zero visual noise.</p><ul><li>Velocity Sense</li><li>Living Interface</li><li>Adaptive Energy</li></ul></div></section>
 
-    <section className="configurator showcase-section" id="configure"><div className="config-head"><div><p className="section-tag">07 — Interactive showcase</p><h2>Velocity One</h2></div><p>DESIGN STUDY<br/><span>SINGLE SPECIFICATION</span></p></div><div className="config-layout"><div className="config-stage"><VehicleStage/></div><ShowcasePanel/></div></section>
-    <section className="final-cta"><p className="section-tag">08 — Your next chapter</p><h2>Move the world<br/><em>your way.</em></h2><a className="line-button final-line" href="#configure">Build yours <i>↗</i><b/></a><p className="availability">Reservations open / Delivery from Q2 2027</p></section>
-    <footer><a className="brand" href="#top"><span className="brand-mark">V</span><span>VELOCITY</span></a><p>Designed for motion.<br/>Built for what follows.</p><div><a href="#discover">Model</a><a href="#technology">Technology</a><a href="#configure">Configure</a></div><small>© 2026 Velocity Motors. Concept experience.</small></footer>
+    <section className="configurator showcase-section" id="configure"><div className="config-head"><div><p className="section-tag">06 — Interactive showcase</p><h2>Velocity One</h2></div><p>DESIGN STUDY<br/><span>ASSET-READY CONFIGURATOR</span></p></div><div className="config-layout"><div className="config-stage"><VehicleStage configuration={configuration} activeAccessory={activeAccessory}/>{configuration.viewMode === 'exterior' && <AccessoryHotspots configuration={configuration} activeAccessory={activeAccessory} onSelect={selectAccessory}/>}</div><ShowcasePanel configuration={configuration} activeAccessory={activeAccessory} onToggleAccessory={changeAccessory} onCloseAccessory={() => setActiveAccessory(null)} onViewModeChange={changeViewMode}/></div></section>
+    <section className="final-cta"><p className="section-tag">07 — Your next chapter</p><h2>Move the world<br/><em>your way.</em></h2><a className="line-button final-line" href="#configure">Build yours <i>↗</i><b/></a><p className="availability">Reservations open / Delivery from Q2 2027</p></section>
+    <footer><a className="brand" href="#top"><span className="brand-mark">V</span><span>VELOCITY</span></a><p>Designed for motion.<br/>Built for what follows.</p><div><a href="#discover">Model</a><a href="#configure">Technology</a><a href="#configure">Configure</a></div><small>© 2026 Velocity Motors. Concept experience.</small></footer>
   </main>;
 }

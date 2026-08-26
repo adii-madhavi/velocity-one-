@@ -1,6 +1,7 @@
 import type { VehiclePaint } from './paints';
 
 export const VEHICLE_MODEL_URL = '/models/velocity-one.glb';
+export const VEHICLE_INTERIOR_MODEL_URL = '/models/velocity-one-interior.glb';
 export const VEHICLE_ASSET_MODE = 'glb' as 'procedural' | 'glb';
 export const VEHICLE_SHOWCASE_ASSET = { kind: 'glb', url: VEHICLE_MODEL_URL, role: 'showcase' } as const;
 
@@ -15,4 +16,7 @@ export const INTERIOR_OPTIONS = [{ id: 'obsidian', name: 'Obsidian', hex: '#1717
 export type WheelId = (typeof WHEEL_OPTIONS)[number]['id'];
 export type InteriorId = (typeof INTERIOR_OPTIONS)[number]['id'];
 export type VehicleRenderProps = { paint: VehiclePaint; wheel: WheelId; interior: InteriorId; reducedMotion: boolean };
-export type ShowcaseVehicleProps = { reducedMotion: boolean };
+export type ShowcaseVehicleProps = {
+  reducedMotion: boolean;
+  accessories: Record<string, boolean>;
+};
