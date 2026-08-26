@@ -36,4 +36,4 @@ The script never overwrites its input. It performs a tiny vertex merge, removes 
 - Embedded textures: `base_color`, `metallic_roughness`, and `normal` in WebP
 - Seats, dashboard, steering wheel, screens, leather, and trim are not separate nodes, meshes, or materials
 
-The interior is loaded only after INTERIOR is selected. It replaces the exterior scene while active, uses reduced DPR and no real-time shadows, and exposes DRIVER, DASHBOARD, PASSENGER, and CENTER constrained camera presets. OBSIDIAN and DUNE remain disabled because changing the one shared material would modify the entire cabin.
+The interior is loaded only after INTERIOR is selected. It replaces the exterior scene while active, uses reduced DPR and no real-time shadows, and frames the cabin from a single constrained driver-side camera preset (`lib/configurator/configuration.ts`'s `INTERIOR_CAMERA_PRESETS.driver`) wide enough to show the wheel, dashboard, console, and windshield context. The panel intentionally has no view-switch or theme-circle controls. OBSIDIAN and DUNE remain disabled because changing the one shared material would modify the entire cabin.

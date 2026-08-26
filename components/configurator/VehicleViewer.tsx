@@ -1,6 +1,6 @@
 'use client';
 
-import { AdaptiveDpr, ContactShadows, Environment, Html, Lightformer, OrbitControls, useProgress } from '@react-three/drei';
+import { AdaptiveDpr, ContactShadows, Environment, Html, Lightformer, OrbitControls } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import { motion } from 'motion/react';
@@ -71,8 +71,7 @@ function CameraRig({ configuration, activeAccessory, controls, reducedMotion }: 
 }
 
 function ModelLoading({ interior }: { interior: boolean }) {
-  const { progress } = useProgress();
-  return <Html center><div className={`model-loading${interior ? ' interior-loading' : ''}`} role="status"><span>{interior ? 'LOADING CABIN' : 'LOADING VEHICLE'} / {Math.round(progress)}%</span><i/></div></Html>;
+  return <Html center><div className={`model-loading${interior ? ' interior-loading' : ''}`} role="status"><span>{interior ? 'LOADING CABIN' : 'LOADING VEHICLE'}</span><i/></div></Html>;
 }
 
 function ExteriorLighting() {

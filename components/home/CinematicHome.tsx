@@ -40,7 +40,7 @@ export function CinematicHome() {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = reduced ? null : new Lenis({ duration: 1.05, smoothWheel: true });
+    const lenis = reduced ? null : new Lenis({ duration: 0.6, smoothWheel: true });
     let frame = 0;
     const tick = (time: number) => { lenis?.raf(time); frame = requestAnimationFrame(tick); };
     if (lenis) frame = requestAnimationFrame(tick);
@@ -77,23 +77,23 @@ export function CinematicHome() {
       };
       window.addEventListener('pointermove', move, { passive: true });
 
-      gsap.timeline({ scrollTrigger: { trigger: story.current, start: 'top top', end: 'bottom bottom', scrub: 1.1 } })
+      gsap.timeline({ scrollTrigger: { trigger: story.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 } })
         .to('.story-car', { scale: 1.22, xPercent: -8, yPercent: 2, duration: 1 })
         .to('.story-scene-1', { autoAlpha: 0, y: -60, duration: 0.5 }, '<')
-        .to('.story-scene-2', { autoAlpha: 1, y: 0, duration: 0.5 }, '<+.25')
+        .to('.story-scene-2', { autoAlpha: 1, y: 0, duration: 0.5 }, '<+.5')
         .to('.story-car', { scale: 1.62, xPercent: -28, duration: 1 })
         .to('.story-scene-2', { autoAlpha: 0, y: -60, duration: 0.45 }, '<')
-        .to('.story-scene-3', { autoAlpha: 1, y: 0, duration: 0.45 }, '<+.3')
+        .to('.story-scene-3', { autoAlpha: 1, y: 0, duration: 0.45 }, '<+.45')
         .to('.story-car', { scale: 2.05, xPercent: 23, yPercent: 8, duration: 1 })
         .to('.story-scene-3', { autoAlpha: 0, y: -60, duration: 0.45 }, '<')
-        .to('.story-scene-4', { autoAlpha: 1, y: 0, duration: 0.45 }, '<+.3');
+        .to('.story-scene-4', { autoAlpha: 1, y: 0, duration: 0.45 }, '<+.45');
 
       const rangeValue = { current: 0 };
-      gsap.to(rangeValue, { current: 520, ease: 'none', scrollTrigger: { trigger: range.current, start: 'top 70%', end: 'bottom 45%', scrub: 1 }, onUpdate: () => {
+      gsap.to(rangeValue, { current: 520, ease: 'none', scrollTrigger: { trigger: range.current, start: 'top 70%', end: 'bottom 45%', scrub: 0.6 }, onUpdate: () => {
         const node = range.current?.querySelector('[data-range-count]');
         if (node) node.textContent = Math.round(rangeValue.current).toString();
       } });
-      gsap.to('.orbit-ring', { animationDuration: '5s', scrollTrigger: { trigger: range.current, start: 'top 75%', end: 'bottom 30%', scrub: 1 } });
+      gsap.to('.orbit-ring', { animationDuration: '5s', scrollTrigger: { trigger: range.current, start: 'top 75%', end: 'bottom 30%', scrub: 0.6 } });
       gsap.utils.toArray<HTMLElement>('.reveal-block').forEach((block) => gsap.from(block, { y: 70, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: block, start: 'top 82%' } }));
       return () => window.removeEventListener('pointermove', move);
     }, root);

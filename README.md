@@ -7,10 +7,11 @@ Velocity is a cinematic automotive product experience built with Next.js, TypeSc
 - Phase 1: concept and design system — complete
 - Phase 2: application architecture — baseline complete
 - Phase 3: static automotive UI — complete
-- Phase 4: motion system — CSS foundation complete; production motion library integration pending
-- Phases 5–13 — planned
+- Phase 4: motion system — Motion, GSAP, and Lenis integrated with reduced-motion support
+- Phase 5: 3D vehicle viewer — complete (GLB exterior and interior, lazy-loaded)
+- Phases 6–13 — planned
 
-The configurator currently demonstrates client-side interaction. Persistence, authentication, garage features, 3D models, and AI features are intentionally not connected yet.
+The configurator demonstrates client-side interaction against a real GLB showcase model. Paint switching and accessory geometry remain asset-gated until the source model exposes separable materials/meshes. Persistence, authentication, garage features, and AI features are intentionally not connected yet.
 
 ## Local development
 
